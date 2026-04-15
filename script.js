@@ -1,6 +1,5 @@
 var dadosLista = [];
 
-// EVENTO DO FORM (melhor que onclick)
 document.getElementById("formGasto").addEventListener("submit", function(e){
     e.preventDefault();
     adicionarGasto();
@@ -16,7 +15,6 @@ function adicionarGasto(){
         criaLista();
         atualizarTotal();
 
-        // limpar campos
         document.getElementById('descricaoGasto').value = "";
         document.getElementById('valorGasto').value = "";
         document.getElementById('categoria').value = "";

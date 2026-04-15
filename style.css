@@ -23,7 +23,6 @@ h1 {
     margin-bottom: 15px;
 }
 
-/* FORM */
 form {
     display: flex;
     flex-direction: column;
@@ -50,13 +49,11 @@ button:hover {
     background: #27AE60;
 }
 
-/* TOTAL */
 h2 {
     margin-top: 15px;
     text-align: center;
 }
 
-/* TABELA */
 table {
     width: 100%;
     margin-top: 15px;
@@ -75,7 +72,6 @@ td {
     text-align: center;
 }
 
-/* BOTÃO EXCLUIR */
 .remover {
     background: #E74C3C;
     padding: 5px 10px;
@@ -86,7 +82,6 @@ td {
     background: #C0392B;
 }
 
-/* VALOR ALTO (>100) */
 .alto {
     background: #FF6B6B;
     color: white;
