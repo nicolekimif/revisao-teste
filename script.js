@@ -1,69 +1,78 @@
-var listaGastos = [];
+var dadosLista = [];
+
+// EVENTO DO FORM (melhor que onclick)
+document.getElementById("formGasto").addEventListener("submit", function(e){
+    e.preventDefault();
+    adicionarGasto();
+});
 
 function adicionarGasto(){
+    let descricao = document.getElementById('descricaoGasto').value;
+    let valor = parseFloat(document.getElementById('valorGasto').value);
+    let categoria = document.getElementById('categoria').value;
 
-    let desc = document.getElementById('descricao').value;
-    let val = document.getElementById('valor').value;
-    let cat = document.getElementById('categoria').value;
+    if(descricao && valor && categoria){
+        dadosLista.push({ descricao, valor, categoria });
+        criaLista();
+        atualizarTotal();
 
-    if(desc == "" || val == "" || cat == "categoria"){
+        // limpar campos
+        document.getElementById('descricaoGasto').value = "";
+        document.getElementById('valorGasto').value = "";
+        document.getElementById('categoria').value = "";
+    } else {
         alert("Preencha todos os campos");
-        return;
     }
-
-    listaGastos.push({
-        descricao: desc,
-        valor: parseFloat(val),
-        categoria: cat
-    });
-
-    atualizar();
-
-    document.getElementById('descricao').value = "";
-    document.getElementById('valor').value = "";
-    document.getElementById('categoria').value = "categoria";
 }
 
-function atualizar(){
+function criaLista(){
+    let tbody = document.querySelector("#tabela tbody");
+    tbody.innerHTML = "";
 
-    let ul = document.getElementById('lista');
-    ul.innerHTML = "";
+    for(let i = 0; i < dadosLista.length; i++){
 
+        let item = dadosLista[i];
+
+        let classe = item.valor > 100 ? "alto" : "";
+
+        tbody.innerHTML += `
+            <tr class="${classe}">
+                <td>${item.descricao}</td>
+                <td>${item.categoria}</td>
+                <td>R$ ${item.valor.toFixed(2)}</td>
+                <td>
+                    <button onclick="editar(${i})">Editar</button>
+                    <button class="remover" onclick="excluir(${i})">Excluir</button>
+                </td>
+            </tr>
+        `;
+    }
+}
+
+function atualizarTotal(){
     let total = 0;
 
-    for(let i = 0; i < listaGastos.length; i++){
-
-        total += listaGastos[i].valor;
-
-        let li = document.createElement('li');
-
-        li.innerHTML = listaGastos[i].descricao + " ( " +
-                       listaGastos[i].categoria + " ) R$ " +
-                       listaGastos[i].valor.toFixed(2);
-
-        if(listaGastos[i].valor > 100){
-            li.classList.add('alto');
-        }
-
-        li.innerHTML += " <button onclick='editar("+i+")'>Editar</button>";
-        li.innerHTML += " <button class='remover' onclick='excluir("+i+")'>Excluir</button>";
-
-        ul.appendChild(li);
+    for(let i = 0; i < dadosLista.length; i++){
+        total += dadosLista[i].valor;
     }
 
-    document.getElementById('total').innerHTML = total.toFixed(2);
+    document.getElementById("total").innerText = total.toFixed(2);
 }
 
 function excluir(i){
-    listaGastos.splice(i,1);
-    atualizar();
+    dadosLista.splice(i, 1);
+    criaLista();
+    atualizarTotal();
 }
 
 function editar(i){
-    document.getElementById('descricao').value = listaGastos[i].descricao;
-    document.getElementById('valor').value = listaGastos[i].valor;
-    document.getElementById('categoria').value = listaGastos[i].categoria;
+    let item = dadosLista[i];
 
-    listaGastos.splice(i,1);
-    atualizar();
+    document.getElementById('descricaoGasto').value = item.descricao;
+    document.getElementById('valorGasto').value = item.valor;
+    document.getElementById('categoria').value = item.categoria;
+
+    dadosLista.splice(i, 1);
+    criaLista();
+    atualizarTotal();
 }
